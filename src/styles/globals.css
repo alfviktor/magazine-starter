@@ -1,0 +1,41 @@
+/* Minimal reset and font setup for the magazine starter.
+   The Inter sans variable comes from next/font (see app/layout.tsx).
+   The serif uses system Times. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:root {
+  /* `--font-body` is injected by next/font (Inter).
+     `--font-display` is a system serif. */
+  --font-display: 'Times New Roman', Times, Georgia, serif;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+}

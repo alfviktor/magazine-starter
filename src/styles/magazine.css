@@ -1,0 +1,488 @@
+/* =====================================================================
+   Magazine — a paper-feel reading surface, light only, one measure for
+   every body of text. Serif body for long-read, sans for headers and
+   metadata. Inspired by the print interior tradition.
+   ===================================================================== */
+
+/* Force light theme when the magazine surface is present. */
+:root:has(.MagazineSurface) {
+  color-scheme: light;
+}
+body:has(.MagazineSurface) {
+  background-color: #f6f1e7;
+  color: #14110d;
+}
+
+/* ---------- Surface ---------- */
+
+.MagazineSurface {
+  --paper: #f6f1e7;
+  --ink: #14110d;
+  --ink-accent: oklch(45% 50% 264deg);
+  --rule: rgba(20, 17, 13, 0.18);
+  --rule-soft: rgba(20, 17, 13, 0.1);
+
+  /* One reading measure for every body of text on the surface. */
+  --measure: 38rem;
+
+  background-color: var(--paper);
+  color: var(--ink);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.MagazineSurface ::selection {
+  background-color: rgba(20, 17, 13, 0.15);
+}
+
+.MagazineSurface__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  width: 100%;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.MagazineSurface__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.MagazineSurface__navlink {
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.MagazineSurface__navlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.MagazineSurface__main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.MagazineSurface__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  width: 100%;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+/* ---------- Index ---------- */
+
+.MagazineIndex {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.MagazineIndex__intro {
+  text-align: center;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.MagazineIndex__eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink-accent);
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+}
+
+.MagazineIndex__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.MagazineIndex__lead {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.MagazineIndex__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 48rem) {
+  .MagazineIndex__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem 3.5rem;
+  }
+}
+
+.MagazineCard {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.MagazineCard__cover {
+  background-color: var(--rule-soft);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  position: relative;
+}
+
+.MagazineCard__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 320ms ease;
+}
+.MagazineCard:hover .MagazineCard__cover img,
+.MagazineCard:focus-visible .MagazineCard__cover img {
+  filter: grayscale(0%);
+}
+
+.MagazineCard__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.MagazineCard__meta {
+  margin-top: 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink-accent);
+}
+
+.MagazineCard__title {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.MagazineCard__subtitle {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.MagazineCard__hook {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.MagazineCard__date {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.MagazineCard__status {
+  margin-top: 1rem;
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* ---------- Issue (long-read) ---------- */
+
+.MagazineIssue {
+  width: 100%;
+}
+
+.MagazineIssue__cover {
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
+  max-width: var(--measure);
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--rule-soft);
+}
+
+.MagazineIssue__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 320ms ease;
+}
+.MagazineIssue__cover:hover img,
+.MagazineIssue__cover:focus-within img {
+  filter: grayscale(0%);
+}
+
+.MagazineIssue__masthead {
+  text-align: center;
+  max-width: var(--measure);
+  margin: clamp(2rem, 6vw, 4rem) auto clamp(3rem, 6vw, 5rem);
+}
+
+.MagazineIssue__category {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink-accent);
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+}
+
+.MagazineIssue__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.MagazineIssue__subtitle {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.MagazineIssue__byline {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.MagazineIssue__date {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.MagazineIssue__rule {
+  width: 60px;
+  height: 1px;
+  background: var(--rule);
+  margin: clamp(3rem, 6vw, 5rem) auto;
+  border: 0;
+}
+
+.MagazineIssue__body {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.MagazinePiece {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+.MagazinePiece:first-child {
+  margin-top: 0;
+}
+
+.MagazinePiece__header {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 2rem;
+  text-wrap: balance;
+}
+
+.MagazineBody {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-wrap: pretty;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.MagazineBody + .MagazineBody {
+  margin-top: 1.5rem;
+}
+
+/* Drop cap on the first paragraph of each piece. */
+.MagazinePiece__header + .MagazineBody::first-letter {
+  font-family: var(--font-display);
+  font-weight: 500;
+  float: left;
+  font-size: 4.4em;
+  line-height: 0.88;
+  padding-right: 0.1em;
+  padding-top: 0.06em;
+  color: var(--ink);
+}
+
+/* Pull quote: side voice. Sans light, vertical rule on the left. */
+.MagazinePullquote {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: clamp(2.5rem, 5vw, 4rem) auto;
+  padding-left: clamp(1.25rem, 3vw, 2rem);
+  border-left: 1px solid var(--rule);
+  text-wrap: balance;
+  max-width: var(--measure);
+}
+
+.MagazineFigure {
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto;
+  max-width: var(--measure);
+}
+
+.MagazineFigure__placeholder {
+  aspect-ratio: 4 / 3;
+  background-color: var(--rule-soft);
+  border: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.MagazineFigure__placeholder-mark {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.MagazineFigure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 320ms ease;
+}
+.MagazineFigure:hover img,
+.MagazineFigure:focus-within img {
+  filter: grayscale(0%);
+}
+
+.MagazineFigure__caption {
+  margin-top: 0.85rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+/* ---------- Colophon ---------- */
+
+.MagazineColophon {
+  max-width: var(--measure);
+  margin: clamp(7rem, 14vw, 11rem) auto clamp(3rem, 5vw, 4rem);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-align: center;
+}
+
+.MagazineBack {
+  display: inline-block;
+  margin-top: 2rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.MagazineBack:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
