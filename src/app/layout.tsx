@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: React.PropsWithChildren) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body>
+    <html lang="en" suppressHydrationWarning className={inter.variable}>
+      <body suppressHydrationWarning>
         <div className="MagazineSurface">
           <header className="MagazineSurface__nav">
             <NextLink href="/" className="MagazineSurface__brand">
